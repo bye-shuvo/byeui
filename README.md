@@ -1,117 +1,96 @@
-# React AwesomeTooltip
+# byeui
 
-**React AwesomeTooltip** is a helpful and unique tooltip component for React projects. It provides highly customizable, accessible, and performant tooltips that work out‑of‑the‑box with any React application. Whether you need simple text tooltips, rich HTML content, or complex animations, this component has you covered.
+**byeui** is a monorepo of helpful and unique React components. Each component lives in its own package, named after the directory/folder it belongs to (e.g., `showcap`, `snowcap`, …). New packages are added regularly, all following the same naming style.
 
-> **Note:** This project is open source. Feel free to use, modify, and distribute the code, but please give proper credit to the creator.
+> **Open Source:** This project is open source. Feel free to use, modify, and distribute the code, but please give proper credit to the creator.
 
 ---
 
 ## 📦 Installation
 
-Install the package via npm, pnpm, or yarn:
+All packages are published under the `byeui` scope on npm.
+
+### Install a single package
 
 ```bash
-npm install react-awesome-tooltip
+# Showcase snowfall component (showcap)
+npm i byeui/showcap
+# or with pnpm
+pnpm add byeui/showcap
+# or with yarn
+yarn add byeui/showcap
+```
+
+### Install the root (contains all current packages)
+
+```bash
+npm i byeui
 # or
-pnpm add react-awesome-tooltip
+pnpm add byeui
 # or
-yarn add react-awesome-tooltip
+yarn add byeui
 ```
 
 ---
 
 ## 🚀 Quick Start
 
+Import a specific component from its package:
+
 ```tsx
-import { Tooltip } from 'react-awesome-tooltip';
-import 'react-awesome-tooltip/dist/index.css';
+import { Snowfall } from 'byeui/showcap';
 
 export function App() {
-  return (
-    <Tooltip
-      content="This is a custom tooltip"
-      placement="top"
-    >
-      <button>Hover over me</button>
-    </Tooltip>
-  );
+  return <Snowfall />;
 }
 ```
+
+Other packages follow the same pattern – just replace `showcap` with the desired component name (e.g., `snowcap`, `tooltip`, …).
 
 ---
 
 ## ✨ Features
 
-- **Fully customizable** – control placement, animation, and style via props.
-- **HTML‑safe content** – render any HTML inside the tooltip.
-- **Accessibility ready** – proper `aria‑describedby`, keyboard navigation, and `prefers‑reduced‑motion` support.
-- **Zero dependencies** (except React) – lightweight and fast.
-- **TypeScript support** – built‑in type definitions.
-- **Responsive** – automatically adjusts width/height based on container.
-- **Dark mode friendly** – inherits the host’s color scheme.
+- Each component is **stand‑alone** and has **zero runtime dependencies** (except React).
+- **React 18 & 19** compatible, SSR‑safe (`"use client"`).
+- **TypeScript** support out‑of‑the‑box.
+- **Accessibility ready** – ARIA labels, keyboard navigation, `prefers‑reduced‑motion` respect.
+- **Tree‑shakable** – only import what you use.
+- **Dark‑mode friendly** – inherits the host’s color scheme.
+- Follows a **consistent naming convention** matching the source folder.
 
 ---
 
 ## 🛠️ Usage & API
 
-### `<Tooltip />` component
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `content` | `string` / `ReactNode` | — | Tooltip content (text or HTML). |
-| `placement` | `'top'` \| `'bottom'` \| `'left'` \| `'right'` | `'top'` | Position of the tooltip relative to the trigger. |
-| `trigger` | `'hover'` \| `'focus'` \| `'click'` | `'hover'` | How the tooltip is shown. |
-| `delay` | `number` | `0` | Milliseconds before showing/hiding the tooltip. |
-| `offset` | `number` | `8` | Pixel offset from the trigger element. |
-| `className` | `string` | `''` | Additional CSS class for styling. |
-| `style` | `React.CSSProperties` | `{}` | Inline styles. |
-| `children` | `ReactElement` | — | The element that triggers the tooltip. |
-
-### Example with HTML content
+### `<Snowfall />` from `showcap`
 
 ```tsx
-<Tooltip
-  content={<strong>Important!</strong> This is HTML content>
-  placement="right"
-  trigger="click"
->
-  <a href="#">Link</a>
-</Tooltip>
-```
-
-### Programmatic control (using `useTooltip` hook)
-
-```tsx
-import { useTooltip } from 'react-awesome-tooltip';
+import { Snowfall } from 'byeui/showcap';
 
 function Demo() {
-  const { show, hide } = useTooltip();
-
-  return (
-    <>
-      <button onClick={show}>Show tooltip</button>
-      <button onClick={hide}>Hide tooltip</button>
-    </>
-  );
+  return <Snowfall intensity={0.8} wind={2} maxDepth={20} />;
 }
 ```
+
+> Every package exports its main component with the same folder name. Check the package's own `README` for its specific props and defaults.
 
 ---
 
 ## 📦 Building & Developing
 
 ```bash
-# Install dev dependencies
+# Install root dependencies
 pnpm install
 
-# Run the documentation site locally
+# Run the demo (if a demo directory exists)
 pnpm dev
 
-# Build the library
-pnpm build
+# Build a specific package (example: showcap)
+pnpm --filter @byeui/showcap build
 
-# Run tests
-pnpm test
+# Run tests for a package
+pnpm --filter @byeui/showcap test
 ```
 
 ---
@@ -122,9 +101,10 @@ Contributions are **welcome**! Please follow these steps:
 
 1. Fork the repository.
 2. Create a new branch (`git checkout -b feature/amazing-feature`).
-3. Make your changes and commit (`git commit -m 'Add some amazing feature'`).
-4. Push to the branch (`git push origin feature/amazing-feature`).
-5. Open a Pull Request.
+3. Add your component in a new folder, following the existing structure.
+4. Publish the package (`npm publish --access public` under the `byeui` scope).
+5. Update this README if needed.
+6. Open a Pull Request.
 
 Please ensure your code passes the existing tests and follows the project's coding style (Prettier + ESLint).
 
@@ -138,12 +118,12 @@ This project is licensed under the **MIT License**.
 
 ## 👤 Creator
 
-- **GitHub:** [@your-username](https://github.com/your-username)
-- **Email:** your.email@example.com
+- **GitHub:** [@bye-shuvo](https://github.com/bye-shuvo)
+- **Portfolio:** https://byeshuvo.pages.dev
 
 ---
 
 ## 🙏 Acknowledgments
 
-- Inspired by various tooltip libraries and the need for a lightweight, accessible solution.
+- Inspired by the need for modular, reusable React components.
 - Special thanks to all contributors and users who provide feedback.
